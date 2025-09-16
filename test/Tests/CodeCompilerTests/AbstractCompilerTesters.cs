@@ -119,7 +119,7 @@ namespace Microsoft.ML.Probabilistic.Tests.CodeCompilerTests
                     {
                         for (int i = 2; i < 20)
                         {
-                            Console.WriteLine(""ERROR!"");
+                            Console.WriteLine(""Test output"");
                         }
                     }
                 }",

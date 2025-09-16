@@ -627,7 +627,7 @@ namespace Microsoft.ML.Probabilistic.Factors
             Argument.CheckIfValid(args.Count > 0, "args", "There must be at least one argument provided."); // TODO: relax?
             Argument.CheckIfValid(args.Count == argNames.Count, "The number of arguments and argument names must be the same.");
             Argument.CheckIfValid(argNames.Distinct().Count() == argNames.Count, "argNames", "There must not be two arguments with the same name.");
-            Argument.CheckIfValid(argNames.All(arg => arg.IndexOfAny(new[] { '{', '}' }) == -1), "argNames", "Argument names must not contain braces.");
+            Argument.CheckIfValid(argNames.All(arg => arg != null && arg.IndexOfAny(new[] { '{', '}' }) == -1), "argNames", "Argument names must not contain braces.");
         }
 
         /// <summary>

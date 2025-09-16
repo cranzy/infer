@@ -31,6 +31,16 @@ namespace Microsoft.ML.Probabilistic.Math
         /// <param name="eigenvaluesImag">Modified to contain the imaginary part of the eigenvalues.</param>
         public static void EigenvaluesInPlace(Matrix A, double[] eigenvaluesReal, double[] eigenvaluesImag)
         {
+            // Safety checks
+            if (A?.SourceArray == null)
+                throw new ArgumentNullException(nameof(A), "Matrix A cannot be null or have null SourceArray");
+            if (eigenvaluesReal == null)
+                throw new ArgumentNullException(nameof(eigenvaluesReal));
+            if (eigenvaluesImag == null)
+                throw new ArgumentNullException(nameof(eigenvaluesImag));
+            if (eigenvaluesReal.Length != A.Rows || eigenvaluesImag.Length != A.Rows)
+                throw new ArgumentException("Eigenvalue arrays must have length equal to matrix rows");
+                
             char jobvl = 'N';
             char jobvr = 'N';
             ptrdiff_t n = A.Rows;
@@ -129,6 +139,11 @@ namespace Microsoft.ML.Probabilistic.Math
             Assert.IsTrue(result.Count == A.Rows);
             Assert.IsTrue(A.Cols == v.Count);
             Assert.IsTrue(!object.ReferenceEquals(result, v));
+            
+            // Additional safety checks
+            if (result?.SourceArray == null || A?.SourceArray == null || v?.SourceArray == null)
+                throw new ArgumentNullException("Invalid null array detected");
+            
             // Lapack is column-major, so we tell it that A is transposed.
             char trans = 't';
             ptrdiff_t m = A.Cols, n = A.Rows;

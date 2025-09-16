@@ -39,7 +39,7 @@ namespace Microsoft.ML.Probabilistic.Learners.Runners
 
                 if (!this.parameterDescriptions.ContainsKey(parameterName))
                 {
-                    Console.WriteLine("Usage error: parameter {0} is unknown.", parameterName);
+                    Console.WriteLine("Usage error: parameter {0} is unknown.", parameterName?.Replace("{", "{{").Replace("}", "}}"));
                     this.PrintUsage(usagePrefix);
                     return false;
                 }
@@ -48,7 +48,7 @@ namespace Microsoft.ML.Probabilistic.Learners.Runners
 
                 if (encounteredParameters.Contains(parameterName))
                 {
-                    Console.WriteLine("Usage error: parameter {0} was specified multiple times.", parameterName);
+                    Console.WriteLine("Usage error: parameter {0} was specified multiple times.", parameterName?.Replace("{", "{{").Replace("}", "}}"));
                     return false;
                 }
                 
@@ -61,7 +61,7 @@ namespace Microsoft.ML.Probabilistic.Learners.Runners
                 {
                     if (args.Length == i + 1)
                     {
-                        Console.WriteLine("Usage error: parameter {0} has no corresponding value.", parameterName);
+                        Console.WriteLine("Usage error: parameter {0} has no corresponding value.", parameterName?.Replace("{", "{{").Replace("}", "}}"));
                         return false;
                     }
 
@@ -69,7 +69,9 @@ namespace Microsoft.ML.Probabilistic.Learners.Runners
                     
                     if (!parameterDescription.Handler(parameterValue))
                     {
-                        Console.WriteLine("Usage error: value '{0}' of the parameter {1} has invalid format.", parameterValue, parameterName);
+                        Console.WriteLine("Usage error: value '{0}' of the parameter {1} has invalid format.", 
+                            parameterValue?.Replace("{", "{{").Replace("}", "}}"), 
+                            parameterName?.Replace("{", "{{").Replace("}", "}}"));
                         return false;
                     }    
                 }
@@ -81,7 +83,7 @@ namespace Microsoft.ML.Probabilistic.Learners.Runners
                 this.parameterDescriptions.Where(kv => kv.Value.Type == CommandLineParameterType.Required && !encounteredParameters.Contains(kv.Key));
             if (missingRequiredParameters.Any())
             {
-                Console.WriteLine("Usage error: required parameter {0} is missing.", missingRequiredParameters.First().Key);
+                Console.WriteLine("Usage error: required parameter {0} is missing.", missingRequiredParameters.First().Key?.Replace("{", "{{").Replace("}", "}}"));
                 this.PrintUsage(usagePrefix);
                 return false;
             }

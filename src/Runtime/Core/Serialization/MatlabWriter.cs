@@ -750,6 +750,9 @@ namespace Microsoft.ML.Probabilistic.Serialization
         /// <returns>A valid MATLAB variable name.</returns>
         private static string MakeValidVariableName(string name)
         {
+            if (string.IsNullOrEmpty(name))
+                return "default_var";
+                
             string result = "";
 
             for (int i = 0; i < name.Length; i++)
@@ -770,12 +773,21 @@ namespace Microsoft.ML.Probabilistic.Serialization
         {
             byte[] header = new byte[128];
 
-            if (comments.Length > 124)
-                comments = comments.Substring(0, 124);
+            if (comments != null)
+            {
+                if (comments.Length > 124)
+                    comments = comments.Substring(0, 124);
+                else
+                    comments = comments.PadRight(124);
+                for (int i = 0; i < comments.Length; i++)
+                    header[i] = (byte) comments[i];
+            }
             else
-                comments = comments.PadRight(124);
-            for (int i = 0; i < comments.Length; i++)
-                header[i] = (byte) comments[i];
+            {
+                comments = "".PadRight(124);
+                for (int i = 0; i < 124; i++)
+                    header[i] = (byte) ' ';
+            }
             header[124] = 0x00;
             header[125] = 0x01;
             header[126] = (byte) 'I';

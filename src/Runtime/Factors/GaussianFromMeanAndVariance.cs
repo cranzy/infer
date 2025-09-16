@@ -242,7 +242,7 @@ namespace Microsoft.ML.Probabilistic.Factors
                 if (!result.IsProper())
                     throw new ImproperMessageException(result);
                 if (double.IsNaN(result.Precision) || double.IsNaN(result.MeanTimesPrecision))
-                    throw new InferRuntimeException($"result is NaN.  sample={sample}, mean={mean}, variance={variance}");
+                    throw new InferRuntimeException("Result contains NaN values");
                 return result;
             }
             else
